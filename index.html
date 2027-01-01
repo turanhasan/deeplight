@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Deeplight</title><link rel="icon" href="simge-192.png"><link rel="apple-touch-icon" href="simge-192.png"><link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>html,body{margin:0;height:100%;background:#071627;overflow:hidden;touch-action:none;font-family:system-ui,sans-serif;color:#e6f4ff}#canvas{display:block;width:100%;height:100%;outline:0}#yukle{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 50% 45%,#0f4a72,#071627 65%);transition:opacity .5s}#yukle img{width:132px;border-radius:30px}#yukle h1{margin:0;font-size:38px;letter-spacing:5px}#cubuk{width:240px;height:8px;border-radius:9px;background:#ffffff22;overflow:hidden}#cubuk i{display:block;height:100%;width:0;background:#35c8ff;border-radius:9px}#not{color:#8fb0c9;font-size:15px;text-align:center;max-width:300px}</style></head>
+<body><canvas id="canvas" tabindex="0">Deeplight</canvas><div id="yukle"><img src="simge-192.png" alt=""><h1>DEEPLIGHT</h1><div id="cubuk"><i></i></div><div id="not">Yükleniyor…</div></div>
+<script src="index.js"></script><script>
+const e=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":82037004,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),y=document.getElementById('yukle'),n=document.getElementById('not'),c=document.querySelector('#cubuk i');
+const eksik=Engine.getMissingFeatures({threads:false});
+if(eksik.length)n.textContent='Bu tarayıcı oyunu açamıyor. Chrome, Edge veya Safari\'nin güncel sürümünü dene.';
+else e.startGame({onProgress:(a,t)=>{if(t>0){c.style.width=(a/t*100)+'%';n.textContent='Yükleniyor… '+Math.round(a/1048576)+' / '+Math.round(t/1048576)+' MB'}}}).then(()=>{y.style.opacity=0;setTimeout(()=>y.remove(),500)},x=>{n.textContent='Oyun açılamadı: '+x});
+</script></body></html>
+
